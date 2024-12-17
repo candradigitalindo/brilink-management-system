@@ -6,6 +6,7 @@ use App\Http\Controllers\LoketController;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\ProductPembayaranController;
 use App\Http\Controllers\ProducTransaksiController;
+use App\Http\Controllers\TransactionController;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
@@ -42,6 +43,11 @@ Route::resource('productpembayaran', ProductPembayaranController::class);
 
 //Pelanggan
 Route::resource('pelanggan', PelangganController::class);
+
+//Transaction
+Route::get('/transaction', [TransactionController::class, 'index'])->name('transaction.index');
+Route::get('/transaction/cek-fee-admin', [TransactionController::class, 'cek_fee_admin'])->name('transaction.cek_fee_admin');
+Route::post('/transaction', [TransactionController::class, 'store'])->name('transaction.store');
 
 Route::get('/tes/{req}', function ($req) {
 
