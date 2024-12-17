@@ -48,24 +48,10 @@ Route::resource('pelanggan', PelangganController::class);
 Route::get('/transaction', [TransactionController::class, 'index'])->name('transaction.index');
 Route::get('/transaction/cek-fee-admin', [TransactionController::class, 'cek_fee_admin'])->name('transaction.cek_fee_admin');
 Route::post('/transaction', [TransactionController::class, 'store'])->name('transaction.store');
+Route::get('/pembayaran', [TransactionController::class, 'pembayaran'])->name('transaction.pembayaran');
+Route::get('/transaction/cek-fee-admin-pembayaran', [TransactionController::class, 'cek_fee_admin_pembayaran'])->name('transaction.cek_fee_admin_pembayaran');
+Route::post('/pembayaran', [TransactionController::class, 'store_pembayaran'])->name('transaction.store_pembayaran');
 
-Route::get('/tes/{req}', function ($req) {
-
-    foreach ($req as $key) {
-        // switch (true) {
-        //     case ($req >= $key->nilai_awal && $req <= $key->nilai_akhir):
-        //         return $key->admin;
-        //         break;
-
-        //     default:
-        //         return "gagal";
-        //         break;
-        // }
-        if ($req >= $key->nilai_awal && $req <= $key->nilai_akhir) {
-            return $key->admin;
-        }
-    }
-});
 // Dashboard
 Route::get('/home', function () {
     return view('pages.home', ['type_menu' => 'dashboard']);

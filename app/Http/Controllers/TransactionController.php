@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Categori;
 use App\Models\Pelanggan;
+use App\Models\Productpembayaran;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
@@ -66,5 +67,57 @@ class TransactionController extends Controller
 
         Alert::success('Berhasil', 'Transaksi '.$trancation->kode_transaksi.' ditambahkan');
         return redirect()->route('transaction.index');
+    }
+
+    public function pembayaran()
+    {
+        $products = Productpembayaran::orderBy('nama_product', 'ASC')->get();
+        $pelanggans = Pelanggan::orderBy('kode_pelanggan', 'ASC')->get();
+        return view('pages.transaction.pembayaran', compact('products', 'pelanggans'));
+    }
+
+    public function cek_fee_admin_pembayaran(Request $request)
+    {
+        $request->validate([
+            'produk' => 'required|string',
+            'nominal' => 'required|string'
+        ]);
+
+        $nominal = str_replace(".", "", $request->nominal);
+        $product = Productpembayaran::find($request->produk);
+        return response()->json(['fee_admin' => formatPrice($product->fee_admin), 'total' => formatPrice($nominal + $product->fee_admin)]);
+    }
+
+    public function store_pembayaran(Request $request)
+    {
+        $request->validate([
+            'produk'        => 'required|string',
+            'nominal'       => 'required|string',
+            'fee_admin'     => 'required|string',
+            'total'         => 'required|string',
+            'bank_tujuan'   => 'required|string',
+            'rekening_tujuan' => 'nullable|string',
+            'pelanggan'     => 'required|string'
+        ]);
+
+        $count = Transaction::whereDate('created_at','=',date('Y-m-d'))->count();
+        $product = Productpembayaran::findOrFail($request->produk);
+        $pelanggan = Pelanggan::findOrFail($request->pelanggan);
+        $trancation = Transaction::create([
+            'kode_transaksi'    => $count == 0 ? date('Ymd')."1" : date('Ymd').$count+1,
+            'nama_produk'       => $product->nama_product,
+            'nominal'           => str_replace(".", "", $request->nominal),
+            'fee_admin'         => str_replace(".", "", $request->fee_admin),
+            'total'             => str_replace(".", "", $request->total),
+            'bank_tujuan'       => strtoupper($request->bank_tujuan)."-".$request->rekening_tujuan,
+            'kode_pelanggan'    => $pelanggan->kode_pelanggan,
+            'nama_pelanggan'    => $pelanggan->nama_pelanggan,
+            'nama_petugas'      => "-",
+            'kode_loket'        => $pelanggan->kode_loket,
+            'nama_loket'        => '-'
+        ]);
+
+        Alert::success('Berhasil', 'Transaksi '.$trancation->kode_transaksi.' ditambahkan');
+        return redirect()->route('transaction.pembayaran');
     }
 }

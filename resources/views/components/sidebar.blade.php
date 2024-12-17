@@ -40,6 +40,10 @@
                 <a class="nav-link"
                     href="{{ route('transaction.index') }}"><i class="fas fa-exchange-alt"></i><span>Transaksi Financial</span></a>
             </li>
+            <li class="{{ Request::is('pembayaran*') ? 'active' : '' }}">
+                <a class="nav-link"
+                    href="{{ route('transaction.pembayaran') }}"><i class="fas fa-exchange-alt"></i><span>Transaksi Pembayaran</span></a>
+            </li>
             <li class="nav-item dropdown">
                 <a href="#"
                     class="nav-link has-dropdown"><i class="fas fa-th-large"></i>

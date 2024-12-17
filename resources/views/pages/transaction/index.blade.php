@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Pelanggan')
+@section('title', 'Transaksi Financial')
 
 @push('style')
     <!-- CSS Libraries -->
