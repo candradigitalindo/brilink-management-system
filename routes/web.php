@@ -3,6 +3,7 @@
 use App\Http\Controllers\AdminController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\LoketController;
+use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\ProductPembayaranController;
 use App\Http\Controllers\ProducTransaksiController;
 use App\Models\Product;
@@ -38,6 +39,9 @@ Route::delete('categori/product/{id}/delete', [ProducTransaksiController::class,
 
 //Produk Pembayaran
 Route::resource('productpembayaran', ProductPembayaranController::class);
+
+//Pelanggan
+Route::resource('pelanggan', PelangganController::class);
 
 Route::get('/tes/{req}', function ($req) {
 

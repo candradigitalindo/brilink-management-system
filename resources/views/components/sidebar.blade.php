@@ -31,9 +31,9 @@
             </li>
 
             <li class="menu-header">Pelanggan</li>
-            <li class="{{ Request::is('loket*') ? 'active' : '' }}">
+            <li class="{{ Request::is('pelanggan*') ? 'active' : '' }}">
                 <a class="nav-link"
-                    href="{{ route('loket.index') }}"><i class="fas fa-users"></i><span>Pelanggan</span></a>
+                    href="{{ route('pelanggan.index') }}"><i class="fas fa-users"></i><span>Pelanggan</span></a>
             </li>
             <li class="nav-item dropdown">
                 <a href="#"
