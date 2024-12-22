@@ -40,7 +40,6 @@ class ProducTransaksiController extends Controller
             'nominal_awal'  => str_replace(".", "", $request->nominal_awal),
             'nominal_akhir' => str_replace(".", "", $request->nominal_akhir),
             'fee_admin'     => str_replace(".", "", $request->fee_admin),
-            'is_cash'       => $request->is_cash
         ]);
 
         Alert::success('Berhasil', 'Produk baru telah ditambahkan');
@@ -70,7 +69,6 @@ class ProducTransaksiController extends Controller
             'nominal_awal'  => str_replace(".", "", $request->nominal_awal),
             'nominal_akhir' => str_replace(".", "", $request->nominal_akhir),
             'fee_admin'     => str_replace(".", "", $request->fee_admin),
-            'is_cash'       => $request->is_cash
         ]);
 
         Alert::success('Berhasil', 'Produk telah diubah');
