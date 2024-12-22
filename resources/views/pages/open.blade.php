@@ -16,10 +16,7 @@
             <div class="section-header">
                 <h1>Open Loket</h1>
                 <div class="section-header-breadcrumb">
-                    <form method="POST" action="{{ route('logout') }}">
-                        @csrf
-                        <button type="submit" class="btn btn-danger">Keluar Aplikasi</button>
-                    </form>
+                    
                 </div>
             </div>
 

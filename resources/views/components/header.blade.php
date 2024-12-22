@@ -13,5 +13,9 @@
                 <div class="d-sm-none d-lg-inline-block">{{ auth()->user()->name }}</div>
             </div>
         </li>
+        <form method="POST" action="{{ route('logout') }}">
+            @csrf
+            <button type="submit" class="btn btn-danger">Keluar Aplikasi</button>
+        </form>
     </ul>
 </nav>
