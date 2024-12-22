@@ -9,5 +9,5 @@ use Illuminate\Database\Eloquent\Model;
 class Transaction extends Model
 {
     use HasUuids;
-    protected $fillable = ['kode_transaksi', 'nama_produk', 'nominal', 'fee_admin', 'total', 'bank_asal', 'bank_tujuan', 'kode_pelanggan', 'nama_pelanggan', 'nama_petugas', 'kode_loket', 'nama_loket'];
+    protected $fillable = ['kode_transaksi', 'nama_produk', 'nominal', 'fee_admin', 'total', 'bank_asal', 'bank_tujuan', 'kode_pelanggan', 'nama_pelanggan', 'nama_petugas', 'kode_loket', 'nama_loket', 'is_cash'];
 }

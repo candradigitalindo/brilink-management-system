@@ -45,7 +45,8 @@ class TransactionController extends Controller
             'rekening_asal' => 'nullable|string',
             'bank_tujuan'   => 'required|string',
             'rekening_tujuan' => 'nullable|string',
-            'pelanggan'     => 'required|string'
+            'pelanggan'     => 'required|string',
+            'is_cash'       => 'required|string'
         ]);
 
         $count = Transaction::whereDate('created_at', '=', date('Y-m-d'))->count();
@@ -63,8 +64,22 @@ class TransactionController extends Controller
             'nama_pelanggan'    => $pelanggan->nama_pelanggan,
             'nama_petugas'      => "-",
             'kode_loket'        => $pelanggan->kode_loket,
-            'nama_loket'        => '-'
+            'nama_loket'        => '-',
+            'is_cash'           => $request->is_cash
         ]);
+        $loket = Loket::where('kode_loket', $trancation->kode_loket)->first();
+        switch ($trancation->is_cash) {
+            case 'Y':
+                $loket->update(['saldo_cash' => $loket->saldo_cash + $trancation->total]);
+                break;
+            case 'N':
+                $loket->update(['saldo_cash' => $loket->saldo_cash - $trancation->nominal]);
+                break;
+
+            default:
+                # code...
+                break;
+        }
 
         Alert::success('Berhasil', 'Transaksi ' . $trancation->kode_transaksi . ' ditambahkan');
         return redirect()->route('transaction.index');
@@ -115,8 +130,24 @@ class TransactionController extends Controller
             'nama_pelanggan'    => $pelanggan->nama_pelanggan,
             'nama_petugas'      => "-",
             'kode_loket'        => $pelanggan->kode_loket,
-            'nama_loket'        => '-'
+            'nama_loket'        => '-',
+            'is_cash'           => $request->is_cash
         ]);
+
+        $loket = Loket::where('kode_loket', $trancation->kode_loket)->first();
+        switch ($trancation->is_cash) {
+            case 'Y':
+                $loket->update(['saldo_cash' => $loket->saldo_cash + $trancation->total]);
+                break;
+            case 'N':
+                $loket->update(['saldo_cash' => $loket->saldo_cash - $trancation->nominal]);
+                break;
+
+            default:
+                # code...
+                break;
+        }
+
 
         Alert::success('Berhasil', 'Transaksi ' . $trancation->kode_transaksi . ' ditambahkan');
         return redirect()->route('transaction.pembayaran');

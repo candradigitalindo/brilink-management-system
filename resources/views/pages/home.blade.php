@@ -83,7 +83,7 @@
                                         <th>Kode Loket</th>
                                         <th>Nama Loket</th>
                                         <th>Status</th>
-                                        {{-- <th>Transaksi (Day)</th> --}}
+                                        <th>Saldo Cash</th>
                                     </tr>
                                     @foreach ($lokets as $loket)
                                     <tr>
@@ -97,7 +97,7 @@
                                             @endif
 
                                         </td>
-                                        {{-- <td>0</td> --}}
+                                        <td>{{ formatPrice($loket->saldo_cash) }}</td>
                                     </tr>
                                     @endforeach
 

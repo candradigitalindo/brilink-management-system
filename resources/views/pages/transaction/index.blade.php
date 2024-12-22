@@ -109,7 +109,18 @@
                                             Jenis Transaksi masih kosong
                                         </div>
                                     </div>
-
+                                    <div class="form-group">
+                                        <label>Transaksi Cash ?</label>
+                                        <select class="form-control select2" name="is_cash" required="">
+                                            <option value=""></option>
+                                            <option value="T">Cash Tetap</option>
+                                            <option value="Y">Cash Bertambah</option>
+                                            <option value="N">Cash Berkurang</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Kolom masih kosong
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="card-footer text-right">
                                     <button type="submit" class="btn btn-primary">Submit</button>

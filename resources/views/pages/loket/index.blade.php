@@ -46,13 +46,13 @@
                                                             <tr>
                                                                 <td>Saldo Cash</td>
                                                                 <td>:</td>
-                                                                <td>{{ $loket->saldo_cash }}</td>
+                                                                <td>{{ formatPrice($loket->saldo_cash) }}</td>
                                                             </tr>
-                                                            <tr>
+                                                            {{-- <tr>
                                                                 <td>Saldo Rekening</td>
                                                                 <td>:</td>
                                                                 <td>{{ $loket->saldo_rekening }}</td>
-                                                            </tr>
+                                                            </tr> --}}
                                                             <tr>
                                                                 <td>No Rek</td>
                                                                 <td>:</td>

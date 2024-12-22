@@ -19,7 +19,7 @@
             </li>
             <li class="{{ Request::is('admin*') ? 'active' : '' }}">
                 <a class="nav-link"
-                    href="{{ route('admin.index') }}"><i class="fas fa-users-cog"></i><span>Admin Loket</span></a>
+                    href="{{ route('admin.index') }}"><i class="fas fa-users-cog"></i><span>Petugas Loket</span></a>
             </li>
             <li class="{{ Request::is('categori*') ? 'active' : '' }}">
                 <a class="nav-link"
