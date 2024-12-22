@@ -7,7 +7,7 @@
             <a href=""><img src="{{ asset('img/logo/logo.jpg') }}" class="rounded" width="50" alt=""></a>
         </div>
         <ul class="sidebar-menu">
-            
+
             <li class="menu-header">Dashboard</li>
             @if (auth()->user()->type == 1)
             <li class="{{ Request::is('home*') ? 'active' : '' }}">
@@ -46,13 +46,13 @@
                     href="{{ route('pelanggan.index') }}"><i class="fas fa-users"></i><span>Pelanggan</span></a>
             </li>
             <li class="menu-header">Transaksi</li>
-            @if (auth()->user()->type == 2)
+            @if (auth()->user()->type == 2 && auth()->user()->is_last == "N")
             <li class="{{ Request::is('transaction*') ? 'active' : '' }}">
                 <a class="nav-link"
                     href="{{ route('transaction.index') }}"><i class="fas fa-exchange-alt"></i><span>Transaksi Financial</span></a>
             </li>
             @endif
-            @if (auth()->user()->type == 2)
+            @if (auth()->user()->type == 2 && auth()->user()->is_last == "N")
             <li class="{{ Request::is('pembayaran*') ? 'active' : '' }}">
                 <a class="nav-link"
                     href="{{ route('transaction.pembayaran') }}"><i class="fas fa-exchange-alt"></i><span>Transaksi Pembayaran</span></a>

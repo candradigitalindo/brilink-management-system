@@ -22,7 +22,8 @@ class User extends Authenticatable
         'username',
         'password',
         'type',
-        'kode_loket'
+        'kode_loket',
+        'is_last'
     ];
 
     /**

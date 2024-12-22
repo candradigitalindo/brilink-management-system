@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Loket;
 use App\Models\Pelanggan;
 use App\Models\Transaction;
+use App\Models\User;
 use Illuminate\Http\Request;
 use RealRashid\SweetAlert\Facades\Alert;
 
@@ -43,7 +44,9 @@ class HomeController extends Controller
         $loket = Loket::where('kode_loket', auth()->user()->kode_loket)->first();
         $nominal = str_replace(".", "", $request->saldo_cash);
         $loket->update(['saldo_cash' => $loket->saldo_cash + $nominal, 'is_open' => "Y"]);
-
+        $user = User::findOrFail(auth()->user()->id);
+        $user->update(['is_last' => "N"]);
+        Alert::success('Berhasil', 'Loket Berhasil dibuka!');
         return redirect()->route('home.petugas');
     }
 
