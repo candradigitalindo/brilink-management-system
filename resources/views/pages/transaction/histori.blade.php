@@ -35,6 +35,16 @@
                                             value="{{ old('end_date') }}" id="end_date" />
                                         <p class="text-danger">{{ $errors->first('end_date') }}</p>
                                     </div>
+                                    <div class="col-md-3 col-12 mb-2">
+                                        <label class="form-label fw-bold">Pilih Loket</label>
+                                        <select class="form-control select2" name="loket" required="">
+                                            <option value="all">Semua Loket</option>
+                                            @foreach ($lokets as $loket)
+                                                <option value="{{ $loket->kode_loket }}">[{{ $loket->kode_loket }}] - {{ $loket->nama_loket }}</option>
+                                            @endforeach
+                                        </select>
+
+                                    </div>
                                     <div class="col-md-2 col-12 mb-2">
                                         <label class="form-label fw-bold text-white">*</label>
                                         <button class="btn btn-primary border-0 shadow form-control" type="submit"
@@ -49,7 +59,26 @@
                             </form>
                             {{-- <div class="card-header">
                             </div> --}}
-                            <div class="card-body p-0">
+                            <div class="row mt-2 ml-2">
+                                <div class="col-md-3 col-12 mb-2">
+                                    <label class="form-label fw-bold">Nominal</label>
+                                    <input type="text" class="form-control"
+                                        value="{{ formatPrice($nominal) }}" readonly/>
+                                </div>
+                                <div class="col-md-3 col-12 mb-2">
+                                    <label class="form-label fw-bold">Fee Admin</label>
+                                    <input type="text" class="form-control"
+                                        value="{{ formatPrice($fee_admin) }}" readonly/>
+                                </div>
+                                <div class="col-md-3 col-12 mb-2">
+                                    <label class="form-label fw-bold">Total</label>
+                                    <input type="text" class="form-control"
+                                        value="{{ formatPrice($total) }}" readonly/>
+
+                                </div>
+
+                            </div>
+                            <div class="card-body  p-0">
                                 <div class="table-responsive">
                                     <table class="table-striped table-md table">
                                         <thead>
