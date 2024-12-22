@@ -120,4 +120,25 @@ class TransactionController extends Controller
         Alert::success('Berhasil', 'Transaksi '.$trancation->kode_transaksi.' ditambahkan');
         return redirect()->route('transaction.pembayaran');
     }
+
+    public function histori()
+    {
+        $transactions = Transaction::whereMonth('created_at', date('m'))->whereYear('created_at', date('Y'))->orderBy('created_at', 'DESC')->Paginate(50);
+        return view('pages.transaction.histori', compact('transactions'));
+    }
+
+    public function filter(Request $request)
+    {
+        $this->validate($request, [
+            'start_date'    => 'required|string',
+            'end_date'      => 'required|string'
+        ], [
+            'start_date.required'   => 'Kolom Tanggal Awal kosong',
+            'end_date.required'     => 'Kolom Tanggal Akhir kosong'
+        ]);
+        $start_date = $request->start_date;
+        $end_date = $request->end_date;
+        $transactions = Transaction::whereDate('created_at', '>=', $request->start_date)->whereDate('created_at', '<=', $request->end_date)->latest()->paginate(20);
+        return view('pages.transaction.histori', compact('transactions', 'start_date', 'end_date'));
+    }
 }

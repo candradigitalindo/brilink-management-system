@@ -51,6 +51,8 @@ Route::post('/transaction', [TransactionController::class, 'store'])->name('tran
 Route::get('/pembayaran', [TransactionController::class, 'pembayaran'])->name('transaction.pembayaran');
 Route::get('/transaction/cek-fee-admin-pembayaran', [TransactionController::class, 'cek_fee_admin_pembayaran'])->name('transaction.cek_fee_admin_pembayaran');
 Route::post('/pembayaran', [TransactionController::class, 'store_pembayaran'])->name('transaction.store_pembayaran');
+Route::get('/histori/transaction', [TransactionController::class, 'histori'])->name('transaction.histori');
+Route::post('/histori/transaction', [TransactionController::class, 'filter'])->name('transaction.histori.filter');
 
 // Dashboard
 Route::get('/home', function () {

@@ -44,6 +44,10 @@
                 <a class="nav-link"
                     href="{{ route('transaction.pembayaran') }}"><i class="fas fa-exchange-alt"></i><span>Transaksi Pembayaran</span></a>
             </li>
+            <li class="{{ Request::is('histori*') ? 'active' : '' }}">
+                <a class="nav-link"
+                    href="{{ route('transaction.histori') }}"><i class="fas fa-history"></i><span>Histori Transaksi</span></a>
+            </li>
             <li class="nav-item dropdown">
                 <a href="#"
                     class="nav-link has-dropdown"><i class="fas fa-th-large"></i>
