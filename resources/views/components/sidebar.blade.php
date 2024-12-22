@@ -8,9 +8,13 @@
         </div>
         <ul class="sidebar-menu">
             <li class="menu-header">Dashboard</li>
-            <li class="{{ Request::is('home') ? 'active' : '' }}">
+            <li class="{{ Request::is('home*') ? 'active' : '' }}">
                 <a class="nav-link"
-                    href="{{ url('/home') }}"><i class="fas fa-fire"></i><span>Dashboard</span></a>
+                    href="{{ route('home') }}"><i class="fas fa-fire"></i><span>Dashboard</span></a>
+            </li>
+            <li class="{{ Request::is('home*') ? 'active' : '' }}">
+                <a class="nav-link"
+                    href="{{ route('home.petugas') }}"><i class="fas fa-fire"></i><span>Dashboard</span></a>
             </li>
             <li class="menu-header">Loket</li>
             <li class="{{ Request::is('loket*') ? 'active' : '' }}">

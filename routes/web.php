@@ -27,6 +27,8 @@ use Illuminate\Support\Facades\Route;
 Auth::routes(['regiter' => false]);
 Route::middleware(['auth'])->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
+    Route::get('/home/petugas', [HomeController::class, 'home_petugas'])->name('home.petugas');
+    Route::post('/home/petugas', [HomeController::class, 'update'])->name('home.petugas.update');
 
     //Loket
     Route::resource('loket', LoketController::class);
