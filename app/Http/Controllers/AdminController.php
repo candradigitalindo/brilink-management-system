@@ -46,12 +46,12 @@ class AdminController extends Controller
         $request->validate([
             'loket'     => 'required|integer',
             'name'      => 'required|string',
-            'email'     => 'required|email|string'
+            'username'     => 'required|string'
         ]);
 
         $admin = User::create([
             'name'  => strtoupper($request->name),
-            'email' => $request->email,
+            'username' => $request->username,
             'password'  => Hash::make('12345678'),
             'type'  => 2,
             'kode_loket'    => $request->loket

@@ -68,7 +68,12 @@
                     </div>
                 </div>
             </div>
+            <div class="section-header">
+                <a href="{{ route('home.tutup') }}" class="btn btn-danger">TUTUP LOKET</a>
+                <div class="section-header-breadcrumb">
 
+                </div>
+            </div>
 
         </section>
     </div>

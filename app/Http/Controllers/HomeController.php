@@ -6,16 +6,21 @@ use App\Models\Loket;
 use App\Models\Pelanggan;
 use App\Models\Transaction;
 use Illuminate\Http\Request;
+use RealRashid\SweetAlert\Facades\Alert;
 
 class HomeController extends Controller
 {
     public function index()
     {
-        $lokets = Loket::all();
-        $pelanggan = Pelanggan::count();
-        $nominal_bulan = Transaction::whereMonth('created_at', date('m'))->whereYear('created_at', date('Y'))->sum('nominal');
-        $fee_bulanan = Transaction::whereMonth('created_at', date('m'))->whereYear('created_at', date('Y'))->sum('fee_admin');
-        return view('pages.home', compact('lokets', 'pelanggan', 'nominal_bulan', 'fee_bulanan'));
+        if (auth()->user()->type == 2) {
+            return redirect()->route('home.petugas');
+        }else {
+            $lokets = Loket::all();
+            $pelanggan = Pelanggan::count();
+            $nominal_bulan = Transaction::whereMonth('created_at', date('m'))->whereYear('created_at', date('Y'))->sum('nominal');
+            $fee_bulanan = Transaction::whereMonth('created_at', date('m'))->whereYear('created_at', date('Y'))->sum('fee_admin');
+            return view('pages.home', compact('lokets', 'pelanggan', 'nominal_bulan', 'fee_bulanan'));
+        }
     }
 
     public function home_petugas()
@@ -40,5 +45,35 @@ class HomeController extends Controller
         $loket->update(['saldo_cash' => $loket->saldo_cash + $nominal, 'is_open' => "Y"]);
 
         return redirect()->route('home.petugas');
+    }
+
+    public function tutup()
+    {
+        $loket = Loket::where('kode_loket', auth()->user()->kode_loket)->first();
+        $loket->update(['is_open' => "N"]);
+        Alert::info('Berhasil', 'Loket Berhasil ditutup!');
+        return redirect()->route('home.petugas');
+    }
+
+    public function saldo($id)
+    {
+        $loket = Loket::findOrFail($id);
+        return view('pages.loket.saldo', compact('loket'));
+    }
+
+    public function store_saldo(Request $request, $id)
+    {
+        $request->validate(['saldo_cash' => 'required|string', 'jenis' => 'required|string']);
+        $loket = Loket::findOrFail($id);
+        $nominal = str_replace(".", "", $request->saldo_cash);
+        if ($request->jenis == "T") {
+            $loket->update(['saldo_cash' => $loket->saldo_cash + $nominal]);
+            Alert::info('Berhasil', 'Tambah Cash Berhasil!');
+            return redirect()->route('home');
+        }else {
+            $loket->update(['saldo_cash' => $loket->saldo_cash - $nominal]);
+            Alert::info('info', 'Pengurangan Cash Berhasil!');
+            return redirect()->route('home');
+        }
     }
 }

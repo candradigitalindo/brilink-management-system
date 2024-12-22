@@ -16,7 +16,10 @@
             <div class="section-header">
                 <h1>Open Loket</h1>
                 <div class="section-header-breadcrumb">
-
+                    <form method="POST" action="{{ route('logout') }}">
+                        @csrf
+                        <button type="submit" class="btn btn-danger">Keluar Aplikasi</button>
+                    </form>
                 </div>
             </div>
 
@@ -24,6 +27,7 @@
                 <div class="row">
                     <div class="col-12 col-md-6 col-lg-12">
                         <div class="card">
+
                             <form class="needs-validation" novalidate="" action="{{ route('home.petugas.update') }}" method="POST">
                                 @csrf
                                 <div class="card-header">
@@ -48,6 +52,7 @@
                                     <button type="submit" class="btn btn-primary">Submit</button>
                                 </div>
                             </form>
+
                         </div>
                     </div>
 

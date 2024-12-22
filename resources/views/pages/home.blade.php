@@ -84,6 +84,7 @@
                                         <th>Nama Loket</th>
                                         <th>Status</th>
                                         <th>Saldo Cash</th>
+                                        <th>Action</th>
                                     </tr>
                                     @foreach ($lokets as $loket)
                                     <tr>
@@ -98,6 +99,11 @@
 
                                         </td>
                                         <td>{{ formatPrice($loket->saldo_cash) }}</td>
+                                        <td>
+                                            <a href="{{ route('home.saldo', $loket->id) }}"
+                                                class="btn btn-primary mb-2">Tambah Cash</a>
+                                                <br>
+                                        </td>
                                     </tr>
                                     @endforeach
 

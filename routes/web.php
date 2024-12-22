@@ -21,14 +21,18 @@ use Illuminate\Support\Facades\Route;
 | contains the "web" middleware group. Now create something great!
 |
 */
-
-
+Route::get('/', function () {
+    return redirect()->route('login');
+});
 
 Auth::routes(['regiter' => false]);
 Route::middleware(['auth'])->group(function () {
     Route::get('/home', [HomeController::class, 'index'])->name('home');
     Route::get('/home/petugas', [HomeController::class, 'home_petugas'])->name('home.petugas');
     Route::post('/home/petugas', [HomeController::class, 'update'])->name('home.petugas.update');
+    Route::get('/home/petugas-close', [HomeController::class, 'tutup'])->name('home.tutup');
+    Route::get('/home/tambah-saldo/{id}', [HomeController::class, 'saldo'])->name('home.saldo');
+    Route::post('/home/tambah-saldo/{id}', [HomeController::class, 'store_saldo'])->name('home.store_saldo');
 
     //Loket
     Route::resource('loket', LoketController::class);
