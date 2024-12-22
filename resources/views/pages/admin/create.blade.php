@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Tambah Admin')
+@section('title', 'Tambah Petugas')
 
 @push('style')
     <!-- CSS Libraries -->
@@ -14,7 +14,7 @@
     <div class="main-content">
         <section class="section">
             <div class="section-header">
-                <h1>Tambah Admin</h1>
+                <h1>Tambah Petugas</h1>
                 <div class="section-header-breadcrumb">
 
                 </div>
@@ -42,7 +42,7 @@
                                         </div>
                                     </div>
                                     <div class="form-group">
-                                        <label>Nama Admin</label>
+                                        <label>Nama Petugas</label>
                                         <input type="text" name="name" class="form-control" required="">
                                         <div class="invalid-feedback">
                                             Nama Admin masih kosong
@@ -50,10 +50,10 @@
                                     </div>
 
                                     <div class="form-group">
-                                        <label>E-Mail</label>
-                                        <input type="email" name="email" class="form-control" required="">
+                                        <label>Username</label>
+                                        <input type="text" name="username" class="form-control" required="">
                                         <div class="invalid-feedback">
-                                            Format E-Mail masih salah / Kosong
+                                            Kolom Username Kosong
                                         </div>
                                     </div>
 

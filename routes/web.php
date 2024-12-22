@@ -22,35 +22,40 @@ use Illuminate\Support\Facades\Route;
 |
 */
 
-Route::get('/home', [HomeController::class, 'index']);
 
-//Loket
-Route::resource('loket', LoketController::class);
 
-//Admin
-Route::resource('admin', AdminController::class);
+Auth::routes(['regiter' => false]);
+Route::middleware(['auth'])->group(function () {
+    Route::get('/home', [HomeController::class, 'index'])->name('home');
 
-//Produk Transaksi
-Route::resource('categori', CategoryController::class);
-Route::get('categori/product/{id}', [ProducTransaksiController::class, 'index'])->name('produktransaksi.index');
-Route::get('categori/product/{id}/create', [ProducTransaksiController::class, 'create'])->name('produktransaksi.create');
-Route::post('categori/product/{id}/store', [ProducTransaksiController::class, 'store'])->name('produktransaksi.store');
-Route::get('categori/product/{id}/edit', [ProducTransaksiController::class, 'edit'])->name('produktransaksi.edit');
-Route::post('categori/product/{id}/update', [ProducTransaksiController::class, 'update'])->name('produktransaksi.update');
-Route::delete('categori/product/{id}/delete', [ProducTransaksiController::class, 'destroy'])->name('produktransaksi.destroy');
+    //Loket
+    Route::resource('loket', LoketController::class);
 
-//Produk Pembayaran
-Route::resource('productpembayaran', ProductPembayaranController::class);
+    //Admin
+    Route::resource('admin', AdminController::class);
 
-//Pelanggan
-Route::resource('pelanggan', PelangganController::class);
+    //Produk Transaksi
+    Route::resource('categori', CategoryController::class);
+    Route::get('categori/product/{id}', [ProducTransaksiController::class, 'index'])->name('produktransaksi.index');
+    Route::get('categori/product/{id}/create', [ProducTransaksiController::class, 'create'])->name('produktransaksi.create');
+    Route::post('categori/product/{id}/store', [ProducTransaksiController::class, 'store'])->name('produktransaksi.store');
+    Route::get('categori/product/{id}/edit', [ProducTransaksiController::class, 'edit'])->name('produktransaksi.edit');
+    Route::post('categori/product/{id}/update', [ProducTransaksiController::class, 'update'])->name('produktransaksi.update');
+    Route::delete('categori/product/{id}/delete', [ProducTransaksiController::class, 'destroy'])->name('produktransaksi.destroy');
 
-//Transaction
-Route::get('/transaction', [TransactionController::class, 'index'])->name('transaction.index');
-Route::get('/transaction/cek-fee-admin', [TransactionController::class, 'cek_fee_admin'])->name('transaction.cek_fee_admin');
-Route::post('/transaction', [TransactionController::class, 'store'])->name('transaction.store');
-Route::get('/pembayaran', [TransactionController::class, 'pembayaran'])->name('transaction.pembayaran');
-Route::get('/transaction/cek-fee-admin-pembayaran', [TransactionController::class, 'cek_fee_admin_pembayaran'])->name('transaction.cek_fee_admin_pembayaran');
-Route::post('/pembayaran', [TransactionController::class, 'store_pembayaran'])->name('transaction.store_pembayaran');
-Route::get('/histori/transaction', [TransactionController::class, 'histori'])->name('transaction.histori');
-Route::post('/histori/transaction', [TransactionController::class, 'filter'])->name('transaction.histori.filter');
+    //Produk Pembayaran
+    Route::resource('productpembayaran', ProductPembayaranController::class);
+
+    //Pelanggan
+    Route::resource('pelanggan', PelangganController::class);
+
+    //Transaction
+    Route::get('/transaction', [TransactionController::class, 'index'])->name('transaction.index');
+    Route::get('/transaction/cek-fee-admin', [TransactionController::class, 'cek_fee_admin'])->name('transaction.cek_fee_admin');
+    Route::post('/transaction', [TransactionController::class, 'store'])->name('transaction.store');
+    Route::get('/pembayaran', [TransactionController::class, 'pembayaran'])->name('transaction.pembayaran');
+    Route::get('/transaction/cek-fee-admin-pembayaran', [TransactionController::class, 'cek_fee_admin_pembayaran'])->name('transaction.cek_fee_admin_pembayaran');
+    Route::post('/pembayaran', [TransactionController::class, 'store_pembayaran'])->name('transaction.store_pembayaran');
+    Route::get('/histori/transaction', [TransactionController::class, 'histori'])->name('transaction.histori');
+    Route::post('/histori/transaction', [TransactionController::class, 'filter'])->name('transaction.histori.filter');
+});

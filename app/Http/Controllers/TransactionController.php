@@ -62,8 +62,8 @@ class TransactionController extends Controller
             'bank_tujuan'       => strtoupper($request->bank_tujuan) . "-" . $request->rekening_tujuan,
             'kode_pelanggan'    => $pelanggan->kode_pelanggan,
             'nama_pelanggan'    => $pelanggan->nama_pelanggan,
-            'nama_petugas'      => "-",
-            'kode_loket'        => $pelanggan->kode_loket,
+            'nama_petugas'      => auth()->user()->name,
+            'kode_loket'        => auth()->user()->kode_loket,
             'nama_loket'        => '-',
             'is_cash'           => $request->is_cash
         ]);
@@ -128,8 +128,8 @@ class TransactionController extends Controller
             'bank_tujuan'       => strtoupper($request->bank_tujuan) . "-" . $request->rekening_tujuan,
             'kode_pelanggan'    => $pelanggan->kode_pelanggan,
             'nama_pelanggan'    => $pelanggan->nama_pelanggan,
-            'nama_petugas'      => "-",
-            'kode_loket'        => $pelanggan->kode_loket,
+            'nama_petugas'      => auth()->user()->name,
+            'kode_loket'        => auth()->user()->kode_loket,
             'nama_loket'        => '-',
             'is_cash'           => $request->is_cash
         ]);

@@ -1,6 +1,6 @@
 @extends('layouts.app')
 
-@section('title', 'Admin')
+@section('title', 'Petugas')
 
 @push('style')
     <!-- CSS Libraries -->
@@ -10,7 +10,7 @@
     <div class="main-content">
         <section class="section">
             <div class="section-header">
-                <h1>Data Admin</h1>
+                <h1>Data Petugas</h1>
                 <div class="section-header-breadcrumb">
 
                 </div>
@@ -21,14 +21,14 @@
                     <div class="col-12 col-md-12 col-lg-12">
                         <div class="card">
                             <div class="card-header">
-                                <a href="{{ route('admin.create') }}" class="btn btn-primary">Tambah Admin</a>
+                                <a href="{{ route('admin.create') }}" class="btn btn-primary">Tambah Petugas</a>
                             </div>
                             <div class="card-body p-0">
                                 <div class="table-responsive">
                                     <table class="table-striped table-md table">
                                         <thead>
                                             <th>Nama</th>
-                                            <th>E-Mail</th>
+                                            <th>Username</th>
                                             <th>Kode Loket</th>
                                             <th>Reset Password</th>
                                             <th>Action</th>
@@ -37,7 +37,7 @@
                                             @forelse ($admins as $admin)
                                                 <tr>
                                                     <td>{{ $admin->name }}</td>
-                                                    <td>{{ $admin->email }}</td>
+                                                    <td>{{ $admin->username }}</td>
                                                     <td>{{ $admin->kode_loket }}</td>
 
                                                     <td>
