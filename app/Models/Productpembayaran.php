@@ -9,5 +9,5 @@ use Illuminate\Database\Eloquent\Model;
 class Productpembayaran extends Model
 {
     use HasUuids;
-    protected $fillable = ['nama_product', 'fee_admin'];
+    protected $fillable = ['nama_product', 'fee_admin', 'is_cash'];
 }

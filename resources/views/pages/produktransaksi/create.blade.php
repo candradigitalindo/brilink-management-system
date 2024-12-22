@@ -56,6 +56,17 @@
                                             Fee Admin kosong
                                         </div>
                                     </div>
+                                    <div class="form-group">
+                                        <label>Transaksi Cash ?</label>
+                                        <select class="form-control select2" name="is_cash" required="">
+                                            <option value=""></option>
+                                            <option value="Y">YA</option>
+                                            <option value="N">TIDAK</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Kolom masih kosong
+                                        </div>
+                                    </div>
 
                                 </div>
                                 <div class="card-footer text-right">

@@ -30,7 +30,8 @@ class ProducTransaksiController extends Controller
         $request->validate([
             'nominal_awal'  => 'required|string',
             'nominal_akhir' => 'required|string',
-            'fee_admin'     => 'required|string'
+            'fee_admin'     => 'required|string',
+            'is_cash'       => 'required|string'
         ]);
 
         $categori = Categori::findOrFail($id);
@@ -39,6 +40,7 @@ class ProducTransaksiController extends Controller
             'nominal_awal'  => str_replace(".", "", $request->nominal_awal),
             'nominal_akhir' => str_replace(".", "", $request->nominal_akhir),
             'fee_admin'     => str_replace(".", "", $request->fee_admin),
+            'is_cash'       => $request->is_cash
         ]);
 
         Alert::success('Berhasil', 'Produk baru telah ditambahkan');
@@ -58,7 +60,9 @@ class ProducTransaksiController extends Controller
             'loket'         => 'required|string',
             'nominal_awal'  => 'required|string',
             'nominal_akhir' => 'required|string',
-            'fee_admin'     => 'required|string'
+            'fee_admin'     => 'required|string',
+            'is_cash'       => 'required|string',
+
         ]);
         $product = Product::findOrFail($id);
         $product->update([
@@ -66,6 +70,7 @@ class ProducTransaksiController extends Controller
             'nominal_awal'  => str_replace(".", "", $request->nominal_awal),
             'nominal_akhir' => str_replace(".", "", $request->nominal_akhir),
             'fee_admin'     => str_replace(".", "", $request->fee_admin),
+            'is_cash'       => $request->is_cash
         ]);
 
         Alert::success('Berhasil', 'Produk telah diubah');

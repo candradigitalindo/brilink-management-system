@@ -62,7 +62,17 @@
                                             Fee Admin kosong
                                         </div>
                                     </div>
-
+                                    <div class="form-group">
+                                        <label>Transaksi Cash ?</label>
+                                        <select class="form-control select2" name="is_cash" required="">
+                                            <option value=""></option>
+                                            <option value="Y" {{ $product->is_cash == "Y" ? "selected" : "" }}>YA</option>
+                                            <option value="N" {{ $product->is_cash == "N" ? "selected" : "" }}>TIDAK</option>
+                                        </select>
+                                        <div class="invalid-feedback">
+                                            Kolom masih kosong
+                                        </div>
+                                    </div>
                                 </div>
                                 <div class="card-footer text-right">
                                     <a href="{{ route('produktransaksi.index', $product->categori_id) }}" class="btn btn-warning">Kembali</a>
