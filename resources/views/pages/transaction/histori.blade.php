@@ -108,14 +108,28 @@
                                                                 <td>:</td>
                                                                 <td>{{ formatPrice($transaction->nominal) }}</td>
                                                             </tr>
+                                                            
+                                                        </table>
+                                                    </td>
+                                                    <td>
+                                                        <table>
                                                             <tr>
                                                                 <td>Fee Admin</td>
                                                                 <td>:</td>
                                                                 <td>{{ formatPrice($transaction->fee_admin) }}</td>
                                                             </tr>
+                                                            <tr>
+                                                                <td>Fee Bank</td>
+                                                                <td>:</td>
+                                                                <td>{{ formatPrice($transaction->fee_bank) }}</td>
+                                                            </tr>
+                                                            <tr>
+                                                                <td>Total</td>
+                                                                <td>:</td>
+                                                                <td>{{ formatPrice($transaction->total) }}</td>
+                                                            </tr>
                                                         </table>
                                                     </td>
-                                                    <td>{{ formatPrice($transaction->total) }}</td>
                                                     <td>
                                                         <table>
                                                             <tr>

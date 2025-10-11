@@ -21,6 +21,7 @@ class TransactionController extends Controller
 
     public function cek_fee_admin(Request $request)
     {
+        
         $request->validate([
             'produk' => 'required|string',
             'nominal' => 'required|string'
@@ -33,6 +34,26 @@ class TransactionController extends Controller
             }
         }
     }
+    
+    public function cek_fee_bank(Request $request)
+    {
+        
+        $request->validate([
+            'produk' => 'required|string',
+            'nominal' => 'required|string',
+            'fee_bank' => 'required|string'
+        ]);
+        $nominal = str_replace(".", "", $request->nominal);
+        $fee_bank = str_replace(".", "", $request->fee_bank);
+        $categori = Categori::find($request->produk);
+        foreach ($categori->product as $product) {
+            if ($nominal >= $product->nominal_awal && $nominal <= $product->nominal_akhir) {
+                return response()->json(['fee_admin' => formatPrice($product->fee_admin), 'total' => formatPrice($nominal + $product->fee_admin + $fee_bank)]);
+            }
+        }
+    }
+    
+    
 
     public function store(Request $request)
     {
@@ -46,7 +67,8 @@ class TransactionController extends Controller
             'bank_tujuan'   => 'required|string',
             'rekening_tujuan' => 'nullable|string',
             'pelanggan'     => 'required|string',
-            'is_cash'       => 'required|string'
+            'is_cash'       => 'required|string',
+            'fee_bank'      => 'nullable|string'
         ]);
 
         $count = Transaction::whereDate('created_at', '=', date('Y-m-d'))->count();
@@ -58,6 +80,7 @@ class TransactionController extends Controller
             'nominal'           => str_replace(".", "", $request->nominal),
             'fee_admin'         => str_replace(".", "", $request->fee_admin),
             'total'             => str_replace(".", "", $request->total),
+            'fee_bank'          => $request->fee_bank == null ? 0 : str_replace(".", "", $request->fee_bank),
             'bank_asal'         => strtoupper($request->bank_asal) . "-" . $request->rekening_asal,
             'bank_tujuan'       => strtoupper($request->bank_tujuan) . "-" . $request->rekening_tujuan,
             'kode_pelanggan'    => $pelanggan->kode_pelanggan,
@@ -103,9 +126,24 @@ class TransactionController extends Controller
         $product = Productpembayaran::find($request->produk);
         return response()->json(['fee_admin' => formatPrice($product->fee_admin), 'total' => formatPrice($nominal + $product->fee_admin)]);
     }
+    
+    public function cek_fee_bank_pembayaran(Request $request)
+    {
+        $request->validate([
+            'produk' => 'required|string',
+            'nominal' => 'required|string',
+            'fee_bank' => 'required|string'
+        ]);
+
+        $nominal = str_replace(".", "", $request->nominal);
+        $fee_bank = str_replace(".", "", $request->fee_bank);
+        $product = Productpembayaran::find($request->produk);
+        return response()->json(['fee_admin' => formatPrice($product->fee_admin), 'total' => formatPrice($nominal + $product->fee_admin + $fee_bank)]);
+    }
 
     public function store_pembayaran(Request $request)
     {
+        
         $request->validate([
             'produk'        => 'required|string',
             'nominal'       => 'required|string',
@@ -113,7 +151,8 @@ class TransactionController extends Controller
             'total'         => 'required|string',
             'bank_tujuan'   => 'required|string',
             'rekening_tujuan' => 'nullable|string',
-            'pelanggan'     => 'required|string'
+            'pelanggan'     => 'required|string',
+            'fee_bank'      => 'nullable|string'
         ]);
 
         $count = Transaction::whereDate('created_at', '=', date('Y-m-d'))->count();
@@ -125,6 +164,7 @@ class TransactionController extends Controller
             'nominal'           => str_replace(".", "", $request->nominal),
             'fee_admin'         => str_replace(".", "", $request->fee_admin),
             'total'             => str_replace(".", "", $request->total),
+            'fee_bank'          => $request->fee_bank == null ? 0 : str_replace(".", "", $request->fee_bank),
             'bank_tujuan'       => strtoupper($request->bank_tujuan) . "-" . $request->rekening_tujuan,
             'kode_pelanggan'    => $pelanggan->kode_pelanggan,
             'nama_pelanggan'    => $pelanggan->nama_pelanggan,

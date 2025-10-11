@@ -31,7 +31,7 @@ class ProducTransaksiController extends Controller
             'nominal_awal'  => 'required|string',
             'nominal_akhir' => 'required|string',
             'fee_admin'     => 'required|string',
-            'is_cash'       => 'required|string'
+            
         ]);
 
         $categori = Categori::findOrFail($id);
@@ -60,7 +60,7 @@ class ProducTransaksiController extends Controller
             'nominal_awal'  => 'required|string',
             'nominal_akhir' => 'required|string',
             'fee_admin'     => 'required|string',
-            'is_cash'       => 'required|string',
+            
 
         ]);
         $product = Product::findOrFail($id);

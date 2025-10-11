@@ -44,7 +44,7 @@
                                         </div>
                                     </div>
                                     <div class="row">
-                                        <div class="form-group col-sm-4">
+                                        <div class="form-group col-sm-3">
                                             <label>Nominal</label>
                                             <input type="text" name="nominal" class="form-control" required=""
                                                 id="nominal">
@@ -52,12 +52,17 @@
                                                 Nominal masih kosong
                                             </div>
                                         </div>
-                                        <div class="form-group col-sm-4">
+                                        <div class="form-group col-sm-3">
+                                            <label>Fee Bank</label>
+                                            <input type="text" name="fee_bank" class="form-control" id="fee_bank">
+
+                                        </div>
+                                        <div class="form-group col-sm-3">
                                             <label>Fee Admin</label>
                                             <input type="text" name="fee_admin" class="form-control" id="fee_admin" readonly>
 
                                         </div>
-                                        <div class="form-group col-sm-4">
+                                        <div class="form-group col-sm-3">
                                             <label>Total</label>
                                             <input type="text" name="total" class="form-control" id="total"
                                             readonly>
@@ -130,6 +135,31 @@
     <!-- Page Specific JS File -->
     {{-- <script src="{{ asset('js/page/forms-advanced-forms.js') }}"></script> --}}
     <script>
+        $("#fee_bank").on("keyup", function(event) {
+            if($("#nominal").val() == ""){
+                alert("Kolom Nominal masih kosong");
+            }else {
+                
+                nominal = $("#nominal").val();
+                produk = $("#produk").val();
+                fee_bank = $("#fee_bank").val();
+                
+                $.ajax({
+                        url: "{{ route('transaction.cek_fee_bank_pembayaran') }}",
+                        type: 'GET',
+                        data: {
+                            _token: "{{ csrf_token() }}",
+                            nominal: nominal,
+                            produk: produk,
+                            fee_bank:fee_bank
+                        },
+                        success: function(res) {
+                            $("#fee_admin").val(res.fee_admin);
+                            $("#total").val(res.total);
+                        }
+                    });
+            }
+        });
         $("#nominal").on("keyup", function(event) {
             nominal = $("#nominal").val();
             produk = $("#produk").val();
@@ -151,6 +181,11 @@
                 });
 
             }
+        });
+        
+        var nome = document.getElementById('fee_bank');
+        nome.addEventListener('keyup', function(e) {
+            nome.value = formatRupiah(this.value);
         });
 
         var nom = document.getElementById('nominal');

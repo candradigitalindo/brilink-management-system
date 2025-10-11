@@ -1,7 +1,7 @@
 <div class="main-sidebar sidebar-style-2">
     <aside id="sidebar-wrapper">
-        <div class="sidebar-brand mt-2">
-            <a href=""><img src="{{ asset('img/logo/logo.jpg') }}" class="rounded" width="70" alt=""></a>
+        <div class="sidebar-brand mt-3 mb-5">
+            <a href=""><img src="{{ asset('img/logo/logo.jpg') }}" class="rounded" width="100" alt=""></a>
         </div>
         <div class="sidebar-brand sidebar-brand-sm">
             <a href=""><img src="{{ asset('img/logo/logo.jpg') }}" class="rounded" width="50" alt=""></a>

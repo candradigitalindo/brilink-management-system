@@ -58,9 +58,11 @@ Route::middleware(['auth'])->group(function () {
     //Transaction
     Route::get('/transaction', [TransactionController::class, 'index'])->name('transaction.index');
     Route::get('/transaction/cek-fee-admin', [TransactionController::class, 'cek_fee_admin'])->name('transaction.cek_fee_admin');
+    Route::get('/transaction/cek-fee-bank', [TransactionController::class, 'cek_fee_bank'])->name('transaction.cek_fee_bank');
     Route::post('/transaction', [TransactionController::class, 'store'])->name('transaction.store');
     Route::get('/pembayaran', [TransactionController::class, 'pembayaran'])->name('transaction.pembayaran');
     Route::get('/transaction/cek-fee-admin-pembayaran', [TransactionController::class, 'cek_fee_admin_pembayaran'])->name('transaction.cek_fee_admin_pembayaran');
+    Route::get('/transaction/cek-fee-bank-pembayaran', [TransactionController::class, 'cek_fee_bank_pembayaran'])->name('transaction.cek_fee_bank_pembayaran');
     Route::post('/pembayaran', [TransactionController::class, 'store_pembayaran'])->name('transaction.store_pembayaran');
     Route::get('/histori/transaction', [TransactionController::class, 'histori'])->name('transaction.histori');
     Route::post('/histori/transaction', [TransactionController::class, 'filter'])->name('transaction.histori.filter');
