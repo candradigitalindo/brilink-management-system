@@ -47,7 +47,15 @@
             </li>
             <li class="menu-header">Transaksi</li>
             @if (auth()->user()->type == 2 && auth()->user()->is_last == "N")
-            <li class="{{ Request::is('transaction*') ? 'active' : '' }}">
+            <li class="{{ Request::is('quick-transaction*') ? 'active' : '' }}">
+                <a class="nav-link"
+                    href="{{ route('quick-transaction.index') }}"><i class="fas fa-bolt text-warning"></i><span>Quick Transaction</span>
+                    <span class="badge badge-success badge-pill ml-2">NEW</span>
+                </a>
+            </li>
+            @endif
+            @if (auth()->user()->type == 2 && auth()->user()->is_last == "N")
+            <li class="{{ Request::is('transaction*') && !Request::is('quick-transaction*') ? 'active' : '' }}">
                 <a class="nav-link"
                     href="{{ route('transaction.index') }}"><i class="fas fa-exchange-alt"></i><span>Transaksi Financial</span></a>
             </li>
@@ -55,7 +63,7 @@
             @if (auth()->user()->type == 2 && auth()->user()->is_last == "N")
             <li class="{{ Request::is('pembayaran*') ? 'active' : '' }}">
                 <a class="nav-link"
-                    href="{{ route('transaction.pembayaran') }}"><i class="fas fa-exchange-alt"></i><span>Transaksi Pembayaran</span></a>
+                    href="{{ route('transaction.pembayaran') }}"><i class="fas fa-credit-card"></i><span>Transaksi Pembayaran</span></a>
             </li>
             @endif
             @if (auth()->user()->type == 1 || 2)

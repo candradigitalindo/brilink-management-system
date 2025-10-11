@@ -8,6 +8,7 @@ use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\ProductPembayaranController;
 use App\Http\Controllers\ProducTransaksiController;
 use App\Http\Controllers\TransactionController;
+use App\Http\Controllers\QuickTransactionController;
 use App\Models\Product;
 use Illuminate\Support\Facades\Route;
 
@@ -66,4 +67,12 @@ Route::middleware(['auth'])->group(function () {
     Route::post('/pembayaran', [TransactionController::class, 'store_pembayaran'])->name('transaction.store_pembayaran');
     Route::get('/histori/transaction', [TransactionController::class, 'histori'])->name('transaction.histori');
     Route::post('/histori/transaction', [TransactionController::class, 'filter'])->name('transaction.histori.filter');
+
+    // Quick Transaction Routes (New Streamlined System)
+    Route::get('/quick-transaction', [QuickTransactionController::class, 'index'])->name('quick-transaction.index');
+    Route::post('/quick-transaction/calculate-fees', [QuickTransactionController::class, 'calculateFees'])->name('quick-transaction.calculate-fees');
+    Route::post('/quick-transaction/store', [QuickTransactionController::class, 'store'])->name('quick-transaction.store');
+    Route::get('/quick-transaction/history', [QuickTransactionController::class, 'history'])->name('quick-transaction.history');
+    Route::get('/quick-transaction/customers/recent', [QuickTransactionController::class, 'getRecentCustomers'])->name('quick-transaction.recent-customers');
+    Route::get('/quick-transaction/customers/search', [QuickTransactionController::class, 'searchCustomers'])->name('quick-transaction.search-customers');
 });
